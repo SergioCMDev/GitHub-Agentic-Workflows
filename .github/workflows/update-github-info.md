@@ -18,6 +18,7 @@ network:
   allowed:
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 safe-outputs:
   create-pull-request:
     title-prefix: "[Mona review] "
@@ -34,9 +35,9 @@ safe-outputs:
 For each run:
 
 1. Read `notes/mona-notes.md` and `site/content/github-info.md`.
-2. Use web-fetch to read both https://github.blog/latest/ and https://github.blog/changelog/.
+2. Use web-fetch to read https://github.blog/latest/, https://github.blog/changelog/, and https://awesome-copilot.github.com/workflows/.
 3. Select only useful, accurate updates that help developers learn GitHub faster. Keep the page concise, practical, and consistent with its existing structure. Do not repeat existing information or infer facts that the sources do not support.
-4. Update only `site/content/github-info.md`. Include a link to the GitHub Blog or Changelog source for every update derived from it.
+4. Update only `site/content/github-info.md`. Include a link to the source for every update derived from it.
 5. If there is a meaningful change, open one non-draft pull request against `main` for Mona to review. Summarize the changes and link their sources in the PR description. Use the configured `create-pull-request` safe output; never write directly to `main` or bypass review.
 
 Use `noop` with a brief reason when neither source supports a useful update or the page would remain unchanged. If a required file or source cannot be read, do not guess or open a PR; report the missing input and why the update is incomplete.
