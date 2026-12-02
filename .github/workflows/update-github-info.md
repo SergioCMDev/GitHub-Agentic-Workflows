@@ -11,6 +11,11 @@ strict: true
 engine:
   id: copilot
   copilot-sdk: true
+  fallback-models:
+    - claude-fable-5
+    - claude-opus-5
+    - gpt-41-copilot
+    - gpt-5.6-luna
 tools:
   edit: true
   web-fetch:
